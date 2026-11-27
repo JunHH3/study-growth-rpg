@@ -1,8 +1,8 @@
-package com.studygrowthrpg.auth.service;
+package dev.studygrowthrpg.auth.service;
 
-import com.studygrowthrpg.auth.entity.EmailVerificationToken;
-import com.studygrowthrpg.auth.entity.User;
-import com.studygrowthrpg.auth.repository.EmailVerificationTokenRepository;
+import dev.studygrowthrpg.auth.entity.EmailVerificationToken;
+import dev.studygrowthrpg.auth.entity.User;
+import dev.studygrowthrpg.auth.repository.EmailVerificationTokenRepository;
 import org.junit.jupiter.api.Test;
 
 import java.util.Optional;

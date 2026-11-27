@@ -1,10 +1,9 @@
-package com.studygrowthrpg.auth.service;
+package dev.studygrowthrpg.auth.service;
 
-import com.studygrowthrpg.auth.entity.EmailVerificationToken;
-import com.studygrowthrpg.auth.entity.User;
-import com.studygrowthrpg.auth.repository.EmailVerificationTokenRepository;
-import com.studygrowthrpg.auth.repository.UserRepository;
-import com.studygrowthrpg.auth.service.EmailVerificationService;
+import dev.studygrowthrpg.auth.entity.EmailVerificationToken;
+import dev.studygrowthrpg.auth.entity.User;
+import dev.studygrowthrpg.auth.repository.EmailVerificationTokenRepository;
+import dev.studygrowthrpg.auth.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
