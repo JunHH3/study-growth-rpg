@@ -1,4 +1,4 @@
-package com.studygrowthrpg.auth.enums;
+package dev.studygrowthrpg.auth.enums;
 
 public enum UserStatus {
     ACTIVE,

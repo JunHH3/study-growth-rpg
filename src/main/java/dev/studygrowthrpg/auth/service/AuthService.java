@@ -1,9 +1,9 @@
-package com.studygrowthrpg.auth.service;
+package dev.studygrowthrpg.auth.service;
 
-import com.studygrowthrpg.auth.exception.DuplicateUserException;
-import com.studygrowthrpg.auth.entity.User;
-import com.studygrowthrpg.auth.repository.UserRepository;
-import com.studygrowthrpg.auth.dto.SignupRequest;
+import dev.studygrowthrpg.auth.exception.DuplicateUserException;
+import dev.studygrowthrpg.auth.entity.User;
+import dev.studygrowthrpg.auth.repository.UserRepository;
+import dev.studygrowthrpg.auth.dto.SignupRequest;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 

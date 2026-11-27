@@ -1,4 +1,4 @@
-package com.studygrowthrpg;
+package dev.studygrowthrpg;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

@@ -1,7 +1,7 @@
-package com.studygrowthrpg.auth.repository;
+package dev.studygrowthrpg.auth.repository;
 
-import com.studygrowthrpg.auth.entity.EmailVerificationToken;
-import com.studygrowthrpg.auth.entity.User;
+import dev.studygrowthrpg.auth.entity.EmailVerificationToken;
+import dev.studygrowthrpg.auth.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

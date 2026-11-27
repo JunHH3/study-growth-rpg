@@ -1,4 +1,4 @@
-package com.studygrowthrpg.auth.entity;
+package dev.studygrowthrpg.auth.entity;
 
 import jakarta.persistence.*;
 

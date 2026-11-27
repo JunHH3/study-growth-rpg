@@ -1,7 +1,7 @@
-package com.studygrowthrpg.auth.entity;
+package dev.studygrowthrpg.auth.entity;
 
-import com.studygrowthrpg.auth.enums.UserRole;
-import com.studygrowthrpg.auth.enums.UserStatus;
+import dev.studygrowthrpg.auth.enums.UserRole;
+import dev.studygrowthrpg.auth.enums.UserStatus;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;

@@ -1,4 +1,4 @@
-package com.studygrowthrpg.auth.exception;
+package dev.studygrowthrpg.auth.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;
