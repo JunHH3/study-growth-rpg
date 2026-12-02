@@ -1,12 +1,16 @@
 package dev.studygrowthrpg.auth.service;
 
+import dev.studygrowthrpg.auth.entity.EmailVerificationSendLog;
 import dev.studygrowthrpg.auth.exception.DuplicateUserException;
 import dev.studygrowthrpg.auth.entity.User;
+import dev.studygrowthrpg.auth.repository.EmailVerificationSendLogRepository;
 import dev.studygrowthrpg.auth.repository.UserRepository;
 import dev.studygrowthrpg.auth.dto.SignupRequest;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
 
 @Service
 public class AuthService {
@@ -17,16 +21,19 @@ public class AuthService {
 
     //3. 이메일 인증 토큰 발급 객체 선언
     private final EmailVerificationService emailVerificationService;
-
-    //4. 이메일 발송 객체 선언
     private final EmailService emailService;
 
+
+    // 4. 이메일 발송 기록 저장소 선언
+    private final EmailVerificationSendLogRepository emailVerificationSendLogRepository;
+
     //5. 생성자를 통해 필요한 의존성 주입
-    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder, EmailVerificationService emailVerificationService, EmailService emailService) {
+    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder, EmailVerificationService emailVerificationService, EmailService emailService, EmailVerificationSendLogRepository emailVerificationSendLogRepository) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.emailVerificationService = emailVerificationService;
         this.emailService = emailService;
+        this.emailVerificationSendLogRepository = emailVerificationSendLogRepository;
     }
 
     //6. 회원가입 작업을 하나의 DB 트랜잭션으로 관리
@@ -57,5 +64,13 @@ public class AuthService {
 
         //13. 회원의 이메일 주소와 원본 토큰을 전달하여 인증 이메일 발송
         emailService.sendVerificationEmail(request.getEmail(), rawToken);
+
+        //14. 이메일 발송 기록 객체 생성
+        EmailVerificationSendLog sendLog =
+                new EmailVerificationSendLog(
+                        savedUser, LocalDateTime.now());
+
+        //15. 이메일 발송 기록 DB 저장
+        emailVerificationSendLogRepository.save(sendLog);
     }
 }
