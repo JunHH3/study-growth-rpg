@@ -16,6 +16,9 @@ public class EmailVerificationResendPolicy {
     //2. 이메일 재발송 최소 간격 상수 선언
     private static final long RESEND_COOLDOWN_SECONDS = 60L;
 
+    //11. 시간당 최대 이메일 발송 횟수 상수 선언
+    private static final long MAX_SENDS_PER_HOUR = 5L;
+
     //3. 이메일 발송 기록 저장소 선언
     private final EmailVerificationSendLogRepository emailVerificationSendLogRepository;
 
@@ -39,9 +42,24 @@ public class EmailVerificationResendPolicy {
         LocalDateTime lastSentAt = latestLog.get().getSentAt();
 
         //9. 다음 이메일 재발송 가능 시각 계산
-        LocalDateTime nextAllowedAt =  lastSentAt.plusSeconds(RESEND_COOLDOWN_SECONDS);
+        LocalDateTime nextAllowedAt = lastSentAt.plusSeconds(RESEND_COOLDOWN_SECONDS);
 
         //10. 현재 시각이 재발송 가능 시각 이전인지 검사
         return now.isBefore(nextAllowedAt);
+    }
+
+    //12. 시간당 이메일 발송 횟수 제한 상태 검사
+    public boolean isHourlyLimitReached(User user, LocalDateTime now) {
+
+        //13. 현재 시각을 기준으로 1시간 전의 시각 계산
+        LocalDateTime oneHourAgo = now.minusHours(1);
+
+        //14. 최근 1시간 동안의 이메일 발송 횟수 조회
+        long sendCount = emailVerificationSendLogRepository
+                .countByUserAndSentAtAfterAndSentAtLessThanEqual(
+                        user, oneHourAgo, now);
+
+        //15. 시간당 최대 발송 횟수 도달 여부 반환
+        return sendCount >= MAX_SENDS_PER_HOUR;
     }
 }
