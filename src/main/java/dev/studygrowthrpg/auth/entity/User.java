@@ -60,5 +60,10 @@ public class User {
         this.status = UserStatus.ACTIVE;
         this.role = UserRole.USER;
     }
+
+    // 이메일 인증 완료 여부 확인
+    public boolean isEmailVerified() {
+        return emailVerifiedAt != null;
+    }
 }
 

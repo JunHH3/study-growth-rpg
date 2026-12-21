@@ -54,4 +54,16 @@ public class AuthController {
                     .body("유효하지 않거나 만료된 인증 토큰입니다.");
         }
     }
+
+    //13. 이메일 인증 재발송 요청 처리
+    @PostMapping("/resend")
+    public ResponseEntity<String> resendVerificationEmail(
+            @RequestParam("email") String email) {
+
+        //14. 이메일 인증 재발송 서비스 호출
+        authService.resendVerificationEmail(email);
+
+        //15. 정상 처리 응답 반환
+        return ResponseEntity.ok("인증 이메일을 재발송했습니다.");
+    }
 }
