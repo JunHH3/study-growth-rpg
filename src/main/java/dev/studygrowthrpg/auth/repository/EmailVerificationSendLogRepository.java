@@ -19,6 +19,4 @@ public interface EmailVerificationSendLogRepository extends JpaRepository<EmailV
             User user,
             LocalDateTime start,
             LocalDateTime end);
-
-    List<EmailVerificationSendLog> user(User user);
 }
