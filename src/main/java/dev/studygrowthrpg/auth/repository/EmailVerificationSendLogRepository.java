@@ -5,6 +5,7 @@ import dev.studygrowthrpg.auth.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 //1. 이메일 발송 기록을 관리할 Repository 선언
@@ -18,4 +19,6 @@ public interface EmailVerificationSendLogRepository extends JpaRepository<EmailV
             User user,
             LocalDateTime start,
             LocalDateTime end);
+
+    List<EmailVerificationSendLog> user(User user);
 }
